@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Transaction extends Model
+{
+    protected $fillable = ['platform_id', 'type', 'amount', 'currency', 'description', 'transaction_date'];
+    protected $casts = ['amount' => 'decimal:2', 'transaction_date' => 'date:Y-m-d'];
+
+    public function user() { return $this->belongsTo(User::class); }
+    public function platform() { return $this->belongsTo(Platform::class); }
+}
