@@ -17,5 +17,5 @@ class PlatformController extends Controller
     public function store(Request $request) { return response()->json($request->user()->platforms()->create($this->validated($request)),201); }
     public function update(Request $request, int $id) { $p=$request->user()->platforms()->findOrFail($id);$p->update($this->validated($request));return $p; }
     public function destroy(Request $request, int $id) { $request->user()->platforms()->findOrFail($id)->delete();return response()->noContent(); }
-    private function validated(Request $request): array { return $request->validate(['name'=>'required|string|max:80','category'=>'required|in:freelance,survey,research,other','currency'=>'required|string|size:3','color'=>'nullable|string|max:20']); }
+    private function validated(Request $request): array { return $request->validate(['name'=>'required|string|max:80','website_url'=>'nullable|url:http,https|max:500','category'=>'required|in:freelance,survey,research,other','currency'=>'required|string|size:3','color'=>'nullable|string|max:20']); }
 }

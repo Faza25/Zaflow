@@ -2,7 +2,11 @@ import { useEffect, useState } from "react";
 import { apiRequest } from "./services/api";
 import { Header, Sidebar } from "./components/Layout";
 import { ConfirmDialog, Toast } from "./components/Feedback";
-import { PlatformModal, TransactionModal } from "./components/Modals";
+import {
+  PlatformModal,
+  SurveyProfileModal,
+  TransactionModal,
+} from "./components/Modals";
 import { Loader } from "./components/Common";
 import DashboardPage from "./pages/DashboardPage";
 import PlatformsPage from "./pages/PlatformsPage";
@@ -48,6 +52,14 @@ export default function Workspace({ token, user, onLogout }) {
       return () => clearTimeout(id);
     }
   }, [toast]);
+  useEffect(() => {
+    if (!mobileNav) return;
+    function closeOnEscape(event) {
+      if (event.key === "Escape") setMobileNav(false);
+    }
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobileNav]);
   const navigate = (target) => {
     setPage(target);
     setMobileNav(false);
@@ -139,7 +151,43 @@ export default function Workspace({ token, user, onLogout }) {
       setToast({ type: "error", message: error.message });
     }
   };
+  const saveSurveyProfile = async (platform, profile) => {
+    try {
+      const updated = await apiRequest(
+        `/platforms/${platform.id}/survey-profile`,
+        { method: "PUT", body: JSON.stringify(profile) },
+        token,
+      );
+      setPlatforms((items) =>
+        items.map((item) =>
+          item.id === updated.id ? { ...item, ...updated } : item,
+        ),
+      );
+      setModal(null);
+      setToast({
+        type: "success",
+        message: "Profil survei berhasil disimpan.",
+      });
+    } catch (error) {
+      setToast({ type: "error", message: error.message });
+    }
+  };
   const shared = {
+    onSaveTarget: async (target) => {
+      const dashboard = await apiRequest(
+        "/income-target",
+        {
+          method: "PUT",
+          body: JSON.stringify(target),
+        },
+        token,
+      );
+      setSummary(dashboard);
+      setToast({
+        type: "success",
+        message: "Target penghasilan berhasil disimpan.",
+      });
+    },
     summary,
     platforms,
     transactions,
@@ -149,10 +197,10 @@ export default function Workspace({ token, user, onLogout }) {
   };
   return (
     <div className="app-shell">
+      {mobileNav && <div className="nav-backdrop" onClick={() => setMobileNav(false)} />}
       <Sidebar
         page={page}
         navigate={navigate}
-        user={user}
         onLogout={onLogout}
         open={mobileNav}
       />
@@ -160,8 +208,11 @@ export default function Workspace({ token, user, onLogout }) {
         <Header
           page={page}
           user={user}
+          summary={summary}
+          menuOpen={mobileNav}
           onMenu={() => setMobileNav(!mobileNav)}
           onAdd={() => setModal("transaction")}
+          onSettings={() => navigate("settings")}
         />
         {loading ? (
           <Loader />
@@ -174,6 +225,9 @@ export default function Workspace({ token, user, onLogout }) {
                 onAdd={() => setModal("platform")}
                 onDelete={(id) => requestRemove("platforms", id)}
                 onCheckIn={toggleCheckIn}
+                onSurveyProfile={(platform) =>
+                  setModal({ type: "survey-profile", platform })
+                }
               />
             )}{" "}
             {page === "transactions" && (
@@ -203,6 +257,13 @@ export default function Workspace({ token, user, onLogout }) {
           close={() => setModal(null)}
           save={(body) => save("/transactions", body)}
           onNeedPlatform={() => setModal("platform")}
+        />
+      )}{" "}
+      {modal?.type === "survey-profile" && (
+        <SurveyProfileModal
+          platform={modal.platform}
+          close={() => setModal(null)}
+          save={(profile) => saveSurveyProfile(modal.platform, profile)}
         />
       )}{" "}
       {confirmation && (

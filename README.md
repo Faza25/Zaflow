@@ -7,6 +7,8 @@ Aplikasi web privat untuk mencatat pemasukan dan pengeluaran freelancer dari ber
 - Daftar, login, logout, dan pengaturan profil
 - CRUD platform dengan kategori Freelance, Survei Online, Research, atau Lainnya dan mata uang masing-masing
 - Check-in harian untuk setiap platform dengan progres dan riwayat check-in terakhir
+- Profil demografi khusus platform survei (tanggal lahir, lokasi, pekerjaan, pendidikan, keuangan, dan catatan)
+- Tombol akses langsung ke website setiap platform survei
 - Pemasukan dan pengeluaran dengan riwayat serta filter
 - Dashboard saldo, total pemasukan, pengeluaran, dan saldo per platform
 - Statistik pendapatan 12 bulan, perbandingan bulanan, serta kontribusi platform dan kategori

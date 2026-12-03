@@ -60,7 +60,7 @@ export function PlatformIcon({ item }) {
   return (
     <span
       className="platform-icon"
-      style={{ background: item.color || "#6954d9" }}
+      style={{ background: item.color || "var(--p)" }}
     >
       {item.name?.slice(0, 2).toUpperCase()}
     </span>

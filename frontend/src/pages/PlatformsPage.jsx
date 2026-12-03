@@ -3,15 +3,82 @@ import {
   BriefcaseBusiness,
   CircleCheckBig,
   Clock3,
+  ExternalLink,
   MoreHorizontal,
+  Cake,
+  Briefcase,
+  MapPin,
+  Pencil,
   Plus,
   Trash2,
+  Wallet,
 } from "lucide-react";
 import { CATEGORY_LABELS } from "../constants/platforms";
 import { formatDate, formatMoney } from "../utils/formatters";
 import { CategoryBadge, Empty, PlatformIcon } from "../components/Common";
 
-export default function PlatformsPage({ items, onAdd, onDelete, onCheckIn }) {
+function SurveyProfileSummary({ platform, onEdit }) {
+  const profile = platform.survey_profile || {};
+  const hasProfile = Object.keys(profile).length > 0;
+  return (
+    <div
+      className={`survey-profile-summary ${hasProfile ? "" : "empty-profile"}`}
+    >
+      <div className="survey-profile-heading">
+        <div>
+          <b>Profil survei</b>
+          <small>{hasProfile ? "Data jawaban tersimpan" : "Belum diisi"}</small>
+        </div>
+        <button onClick={() => onEdit(platform)}>
+          <Pencil size={13} />
+          {hasProfile ? "Edit" : "Isi profil"}
+        </button>
+      </div>
+      {hasProfile && (
+        <div className="survey-profile-facts">
+          {profile.birth_date && (
+            <span>
+              <Cake size={13} />
+              <b>Tanggal lahir</b>
+              <small>{formatDate(profile.birth_date)}</small>
+            </span>
+          )}
+          {(profile.city || profile.country) && (
+            <span>
+              <MapPin size={13} />
+              <b>Demografi</b>
+              <small>
+                {[profile.city, profile.country].filter(Boolean).join(", ")}
+              </small>
+            </span>
+          )}
+          {(profile.occupation || profile.employment_status) && (
+            <span>
+              <Briefcase size={13} />
+              <b>Pekerjaan</b>
+              <small>{profile.occupation || profile.employment_status}</small>
+            </span>
+          )}
+          {profile.income_range && (
+            <span>
+              <Wallet size={13} />
+              <b>Keuangan</b>
+              <small>{profile.income_range}</small>
+            </span>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function PlatformsPage({
+  items,
+  onAdd,
+  onDelete,
+  onCheckIn,
+  onSurveyProfile,
+}) {
   const [category, setCategory] = useState("all");
   const filtered =
     category === "all"
@@ -70,6 +137,17 @@ export default function PlatformsPage({ items, onAdd, onDelete, onCheckIn }) {
                     <CategoryBadge category={item.category} />
                     <span className="currency-pill">{item.currency}</span>
                   </div>
+                  {item.category === "survey" && item.website_url && (
+                    <a
+                      className="platform-website-button"
+                      href={item.website_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Buka website
+                      <ExternalLink size={14} />
+                    </a>
+                  )}
                   <div className="card-balance">
                     <small>SALDO TERKINI</small>
                     <strong>{formatMoney(item.balance, item.currency)}</strong>
@@ -88,6 +166,12 @@ export default function PlatformsPage({ items, onAdd, onDelete, onCheckIn }) {
                       </b>
                     </div>
                   </div>
+                  {item.category === "survey" && (
+                    <SurveyProfileSummary
+                      platform={item}
+                      onEdit={onSurveyProfile}
+                    />
+                  )}
                   <div className="checkin-card-action">
                     <button
                       className={item.checked_in_today ? "checked" : ""}

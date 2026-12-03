@@ -28,33 +28,24 @@ export default function AuthPage({ onAuth }) {
   return (
     <div className="auth-page">
       <div className="auth-art">
-        <div className="brand light">
-          <Logo /> Saldo<span>Freelance</span>
+        <div className="brand">
+          <Logo /> <span>Saldo<b>Freelance</b></span>
         </div>
         <div className="art-copy">
-          <span className="eyebrow">KEUANGAN FREELANCE, LEBIH TENANG</span>
-          <h1>Satu tempat untuk semua hasil kerja kerasmu.</h1>
+          <h1>Kelola penghasilan freelance dalam satu tempat.</h1>
           <p>
             Pantau pendapatan dari berbagai platform dan pahami arus kasmu tanpa
             spreadsheet yang rumit.
           </p>
-          <div className="quote">
-            “Sekarang saya tahu persis ke mana uang saya pergi—dan seberapa
-            dekat saya dengan target berikutnya.”
-            <small>— Nadia, Desainer Lepas</small>
-          </div>
         </div>
         <div className="orb one" />
         <div className="orb two" />
       </div>
       <main className="auth-main">
-        <div className="mobile-brand">
-          <Logo /> SaldoFreelance
+        <div className="brand mobile-brand">
+          <Logo /> <span>Saldo<b>Freelance</b></span>
         </div>
         <form className="auth-card" onSubmit={submit}>
-          <span className="eyebrow purple">
-            {register ? "MULAI PERJALANANMU" : "SELAMAT DATANG KEMBALI"}
-          </span>
           <h2>{register ? "Buat akun baru" : "Masuk ke akunmu"}</h2>
           <p>
             {register

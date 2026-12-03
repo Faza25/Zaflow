@@ -1,0 +1,118 @@
+.income-target {
+  min-width: 0;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+}
+.income-target-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.income-target-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--yellow-soft);
+  color: var(--p);
+  border-radius: 13px;
+  flex: none;
+}
+.income-target-heading > div {
+  flex: 1 1 140px;
+}
+.income-target h2 {
+  margin: 0;
+  font: 750 17px var(--display);
+}
+.income-target-heading p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.income-target-values {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 15px;
+  margin: 24px 0 12px;
+}
+.income-target-values strong {
+  font: 800 clamp(21px, 2.1vw, 27px) var(--display);
+  overflow-wrap: anywhere;
+}
+.income-target-values span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.income-target-values > b {
+  color: var(--p);
+}
+.income-target-progress {
+  height: 9px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--track);
+}
+.income-target-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+  transition: width 0.3s;
+}
+.income-target-caption {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 12px 0 0;
+  line-height: 1.6;
+}
+.income-target-caption span {
+  display: block;
+  font-size: 10px;
+}
+.income-target.achieved {
+  border-color: #bde4d2;
+}
+.income-target.achieved .income-target-icon {
+  color: #18885b;
+  background: #e6f7ee;
+}
+.income-target.achieved .income-target-progress span {
+  background: #22a575;
+}
+.income-target-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-top: 20px;
+}
+.income-target-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  flex: 1 1 110px;
+  min-width: 0;
+}
+.income-target-form input,
+.income-target-form select {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+}
+.income-target-form .error {
+  flex-basis: 100%;
+}
+@media (max-width: 560px) {
+  .income-target-values span {
+    display: block;
+  }
+}
