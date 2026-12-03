@@ -1,4 +1,4 @@
-# SaldoFreelance
+# Zaflow
 
 Aplikasi web privat untuk mencatat pemasukan dan pengeluaran freelancer dari berbagai platform. Frontend menggunakan React + Vite, backend menggunakan Laravel + Sanctum, dan data disimpan di MySQL.
 
